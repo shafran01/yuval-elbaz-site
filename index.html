@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuval Elbaz | Therapy for children and teenagers</title>
+<meta name="claude:search" content="Website for Yuval Elbaz, therapy for children and teenagers, in English and Hebrew. An interactive eye character walks along as you scroll, acts out feelings and blinks when poked. Black and white, with hand-drawn animals you can drag, circles to press and a fill-in letter for getting in touch.">
+<meta name="description" content="Yuval Elbaz offers relational, psychodynamic therapy for children and teenagers, in English and Hebrew.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='29' fill='%23fff' stroke='%23000' stroke-width='5'/><circle cx='34' cy='34' r='16' fill='%23a8642a'/><circle cx='34' cy='34' r='8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@900&family=Gloock&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#about" data-he="דילוג לתוכן">Skip to content</a>
+
+<!-- The eye. He stands wherever the current section's .perch is, and walks between them. -->
+<div id="eye" class="eye" data-mood="rest">
+  <svg class="limbs" viewBox="0 0 204 204" aria-hidden="true">
+    <g id="leg-l"><path d="M77 190l-5 30 2 22M75 238l-27 17M74 238l21 15M47 247l3 13"/></g>
+    <g id="leg-r"><path d="M127 190l3 28-2 24M129 238l-20 17M128 238l29 14M158 245l-4 13"/></g>
+    <path class="arm arm-l" d="M12 136l-25 12-12 22M-24 165l-20 3M-25 166l3 20"/>
+    <path class="arm arm-r" d="M192 136l27 10 10 23M228 164l21 1M228 165l-5 21"/>
+    <path class="body" d="M98-7c30-3 62 9 83 33 19 21 31 48 30 78-1 29-14 59-34 79-22 20-49 30-78 28-28 0-57-11-77-32C3 158-9 131-8 101c0-29 12-57 33-77C45 5 70-5 98-7z"/>
+  </svg>
+  <div class="ball">
+    <canvas></canvas>
+    <svg class="face" viewBox="-102 -102 204 204" aria-hidden="true">
+      <g id="lids">
+        <path class="lid" id="lid-up"/><path class="lid" id="lid-lo"/><path id="lid-shut"/>
+      </g>
+      <path id="ray-fat"/><path id="ray-thin"/>
+    </svg>
+  </div>
+  <svg class="extras" viewBox="-102 -102 204 204" aria-hidden="true">
+    <path class="x fill sad" d="M-36 78c-9 12-14 19-13 27 2 14 23 15 25 1 1-8-6-17-12-28z"/>
+    <path class="x sleepy" d="M98-112l20-3-17 23 21-2M128-146l27-3-23 30 28-2"/>
+    <path class="x surprised" d="M-128-74l-24-14M128-74l24-14M-140-40l-27-4M140-40l27-4"/>
+    <path class="x fill happy" d="M-134-92c-9-11-25 0-14 12l17 15 12-17c8-13-9-23-15-10z"/>
+    <path class="x shy" d="M-80 22l-7 15M-64 25l-6 16M-48 28l-6 14"/>
+    <path class="x silly" d="M-16-156c-6-26 24-26 20-6s-26 10-14-14 42-18 36 8-24 14-14-8"/>
+  </svg>
+  <button type="button" aria-label="Poke the eye to make it blink" data-he-label="נגעו בעין והיא תמצמץ"></button>
+</div>
+
+<main>
+<canvas id="oil" aria-hidden="true"></canvas>
+<section class="hero" data-stop>
+  <header>
+    <nav aria-label="Main" data-he-label="ראשי">
+      <a href="#about" data-he="עליי">About</a>
+      <a href="#how" data-he="איך אני עובדת">How I work</a>
+      <a href="#heard" data-he="דברים שילדים אומרים">Things kids say</a>
+      <a href="#hello" data-he="כתבו לי">Say hello</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language" data-he-label="שפה">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="he" lang="he" aria-pressed="false">עברית</button>
+    </div>
+  </header>
+
+  <div class="mess" aria-hidden="true">
+    <span class="splatter keep" style="--w:58vw;--l:28%;--t:2%;--r:0deg"><img src="assets/marks/splatter.webp" alt="" loading="lazy"></span>
+    <span class="spray-loops keep" style="--w:21vw;--l:61%;--t:13%;--r:4deg"><img src="assets/marks/spray-loops.webp" alt="" loading="lazy"></span>
+    <span class="photocopy taped" style="--w:11.5vw;--l:14.5%;--t:3%;--r:-5deg"><img src="assets/marks/photocopy.webp" alt="" loading="lazy"></span>
+    <span class="numbers" style="--w:9vw;--l:28.5%;--t:33%;--r:-3deg"><img src="assets/marks/numbers.webp" alt="" loading="lazy"></span>
+    <span class="rings" style="--w:8.5vw;--l:81%;--t:64%;--r:8deg"><img src="assets/marks/rings.webp" alt="" loading="lazy"></span>
+  </div>
+  <img class="toy t-sun" src="assets/drawings/sun.webp" alt="" draggable="false">
+  <img class="toy t-croc" src="assets/drawings/croc.webp" alt="" draggable="false">
+  <img class="toy t-fox" src="assets/drawings/beast.webp" alt="" draggable="false">
+  <img class="toy t-bird" src="assets/drawings/bird.webp" alt="" draggable="false">
+
+  <div class="intro">
+    <p data-he="טיפול בילדים ובני נוער, בעברית ובאנגלית.">Therapy for children and teenagers, in English and Hebrew.</p>
+    <a class="btn" href="#hello" data-he="בואו נדבר">Say hello</a>
+  </div>
+  <div class="feel">
+    <h2 id="feel-q" data-he="איך מרגישים היום?">How are you feeling today?</h2>
+    <div class="feelings" role="group" aria-labelledby="feel-q">
+      <button type="button" data-feel="happy" aria-pressed="false" data-he="שמחה">Happy</button>
+      <button type="button" data-feel="sad" aria-pressed="false" data-he="עצב">Sad</button>
+      <button type="button" data-feel="surprised" aria-pressed="false" data-he="הפתעה">Surprised</button>
+      <button type="button" data-feel="sleepy" aria-pressed="false" data-he="עייפות">Sleepy</button>
+      <button type="button" data-feel="shy" aria-pressed="false" data-he="ביישנות">Shy</button>
+      <button type="button" data-feel="silly" aria-pressed="false" data-he="שטותיות">Silly</button>
+    </div>
+    <p id="reply" aria-live="polite"></p>
+  </div>
+
+  <div class="perch"></div>
+  <h1 id="name"></h1>
+</section>
+
+<section class="about" id="about" data-stop="happy">
+  <div class="mess" aria-hidden="true">
+    <span class="tangle" style="--w:17vw;--l:17%;--t:3%;--r:-4deg"><img src="assets/marks/tangle.svg" alt="" loading="lazy"></span>
+    <span class="letters" style="--w:14vw;--l:83%;--t:17%;--r:3deg"><img src="assets/marks/letters.webp" alt="" loading="lazy"></span>
+    <span class="crossed" style="--w:11vw;--l:35.5%;--t:70%;--r:-2deg"><img src="assets/marks/crossed.svg" alt="" loading="lazy"></span>
+    <span class="oil-mass" style="--w:19vw;--l:3%;--t:52%;--r:8deg"><img src="assets/marks/oil-mass.webp" alt="" loading="lazy"></span>
+  </div>
+  <div class="side"><div class="perch"></div></div>
+  <div class="text">
+    <h2 data-he="נעים מאוד, אני יובל.">Hi, I’m Yuval.</h2>
+    <p class="lead" data-he="אני מטפלת בילדים ובבני נוער. לפני חדר הטיפולים, וגם לצידו, ביליתי הרבה מאוד זמן עם ילדים: טיפלתי בהם, לימדתי אותם והכרתי אותם בבית ובבית הספר.">I’m a therapist for children and teenagers. Before the therapy room, and alongside it, I’ve spent a great deal of time with kids: looking after them, tutoring them, and getting to know them at home and at school.</p>
+    <p data-he="למדתי שם שילדים מספרים לנו דברים כל הזמן. לפעמים במילים. הרבה פעמים בציור, במשחק, בבדיחה או בטריקת דלת.">That taught me that children are telling us things all the time. Sometimes in words. Often in a drawing, a game, a joke or a slammed door.</p>
+    <p data-he="העבודה שלי היא לשים לב, להישאר סקרנית, ולעזור לזה להיאמר.">My job is to notice, stay curious, and help it get said.</p>
+  </div>
+</section>
+
+<section class="things" data-stop aria-label="Experience" data-he-label="ניסיון">
+  <div class="mess" aria-hidden="true">
+    <span class="splatter keep" style="--w:44vw;--l:30%;--t:48%;--r:180deg"><img src="assets/marks/splatter.webp" alt="" loading="lazy"></span>
+    <span class="cage" style="--w:13vw;--l:83%;--t:66%;--r:-6deg"><img src="assets/marks/cage.svg" alt="" loading="lazy"></span>
+    <span class="scales taped" style="--w:7vw;--l:-1%;--t:64%;--r:6deg"><img src="assets/marks/scales.svg" alt="" loading="lazy"></span>
+    <span class="oil-star keep" style="--w:14vw;--l:60%;--t:60%;--r:4deg"><img src="assets/marks/oil-star.webp" alt="" loading="lazy"></span>
+  </div>
+  <div class="thing"><img class="toy" src="assets/drawings/beast.webp" alt="" draggable="false"><h3 data-he="בית ספר">School</h3><p data-he="עובדת בבית הספר ווגנר">Working at Wagner School</p></div>
+  <div class="thing"><img class="toy" src="assets/drawings/bird.webp" alt="" draggable="false"><h3 data-he="טיפול בילדים">Childcare</h3><p data-he="ניסיון רב עם ילדים ומשפחות">Extensive experience with children and families</p></div>
+  <div class="thing him"><div class="perch"></div></div>
+  <div class="thing"><img class="toy" src="assets/drawings/croc.webp" alt="" draggable="false"><h3 data-he="הוראה פרטנית">Tutoring</h3><p data-he="הרבה שיעורי בית, אחד על אחד">A lot of homework, one to one</p></div>
+  <div class="thing"><img class="toy" src="assets/drawings/cloud.webp" alt="" draggable="false"><h3 data-he="שתי שפות">Two languages</h3><p data-he="עברית, אנגלית, או גם וגם">English, Hebrew, or a mix of both</p></div>
+</section>
+
+<section class="how" id="how" data-stop>
+  <div class="mess" aria-hidden="true">
+    <span class="spray-ring keep" style="--w:34vw;--l:66%;--t:1%;--r:0deg"><img src="assets/marks/spray-ring.webp" alt="" loading="lazy"></span>
+    <span class="crossed" style="--w:16vw;--l:40%;--t:3%;--r:-3deg"><img src="assets/marks/crossed.svg" alt="" loading="lazy"></span>
+    <span class="splatter keep" style="--w:40vw;--l:64%;--t:30%;--r:0deg"><img src="assets/marks/splatter.webp" alt="" loading="lazy"></span>
+    <span class="crown" style="--w:24vw;--l:73%;--t:78%;--r:3deg"><img src="assets/marks/crown.svg" alt="" loading="lazy"></span>
+    <span class="rings" style="--w:7vw;--l:60%;--t:30%;--r:0deg"><img src="assets/marks/rings.webp" alt="" loading="lazy"></span>
+  </div>
+  <h2 data-he="איך אני עובדת">How I work</h2>
+  <div class="ways">
+    <article>
+      <h3 data-type="lean" data-he="התייחסותי">Relational</h3>
+      <p data-he="הקשר בינינו הוא לב העבודה. כשילד או נערה מרגישים שרואים אותם ושבטוח להם, אפשר לנסות דרכים חדשות להיות עם אנשים, קודם כאן ואחר כך בכל מקום אחר.">The relationship is the heart of it. When a young person feels seen and safe with someone, they can try out new ways of being with people, first here and then everywhere else.</p>
+    </article>
+    <article>
+      <h3 data-type="echo" data-he="פסיכודינמי">Psychodynamic</h3>
+      <p data-he="מתחת להתנהגות יש רגש, ומתחת לרגש יש בדרך כלל סיפור. אנחנו מסתכלים מתחת לפני השטח יחד, בסקרנות, בקצב של הילד.">Under a behavior there is a feeling, and under the feeling there is usually a story. We look below the surface together, with curiosity, at the child’s own pace.</p>
+    </article>
+    <article>
+      <h3 data-type="grow" data-he="ילדים ובני נוער">Child &amp; adolescent</h3>
+      <p data-he="ילד בן שש וילדה בת שש־עשרה צריכים דברים שונים. לפעמים יושבים על הרצפה עם צבעים. לפעמים זו שיחה, או שתיקה שלא צריך למלא.">A six-year-old and a sixteen-year-old need different things. Sometimes that’s crayons on the floor. Sometimes it’s a conversation, or a silence nobody has to fill.</p>
+    </article>
+  </div>
+  <div class="side"><div class="perch"></div></div>
+</section>
+
+<section class="heard" id="heard" data-stop>
+  <div class="mess" aria-hidden="true">
+    <span class="oil-cross" style="--w:25vw;--l:3%;--t:55%;--r:-4deg"><img src="assets/marks/oil-cross.webp" alt="" loading="lazy"></span>
+    <span class="splatter" style="--w:34vw;--l:-6%;--t:52%;--r:90deg"><img src="assets/marks/splatter.webp" alt="" loading="lazy"></span>
+    <span class="numbers" style="--w:12vw;--l:18%;--t:78%;--r:-6deg"><img src="assets/marks/numbers.webp" alt="" loading="lazy"></span>
+  </div>
+  <div class="heard-head">
+    <h2 data-he="דברים שילדים אומרים">Things kids say</h2>
+    <p data-he="לחצו על עיגול וגלו מה אולי מסתתר מתחתיו.">Press a circle to see what might be underneath.</p>
+  </div>
+  <div class="rounds">
+    <button type="button" class="round k1" aria-expanded="false"><i></i><span class="front" data-he="כואבת לי הבטן.">My tummy hurts.</span><span class="back" data-he="לפעמים הדאגה מגיעה קודם לגוף.">Worry often reaches the body first.</span></button>
+    <div class="round seat"><div class="perch"></div></div>
+    <button type="button" class="round k2" aria-expanded="false"><i></i><span class="front" data-he="הכול בסדר!!">I’m FINE.</span><span class="back" data-he="לפעמים זה אומר: תשאלו אותי שוב.">Sometimes that means: please ask me again.</span></button>
+    <button type="button" class="round k3" aria-expanded="false"><i></i><span class="front" data-he="אני שונא את בית הספר.">I hate school.</span><span class="back" data-he="אולי משהו שם גדול מדי, או בודד מדי.">Something there may feel too big, or too lonely.</span></button>
+    <div class="round plain" aria-hidden="true"><img src="assets/marks/spray-ring.webp" alt=""></div>
+    <button type="button" class="round k4" aria-expanded="false"><i></i><span class="front" data-he="אתם לא מבינים אותי.">You don’t get it.</span><span class="back" data-he="ואולי גם תקווה שמישהו כן יבין.">And maybe a hope that somebody will.</span></button>
+  </div>
+</section>
+
+<section class="hello" id="hello" data-stop="happy">
+  <div class="mess" aria-hidden="true">
+    <span class="oil-star" style="--w:12vw;--l:80%;--t:74%;--r:-8deg"><img src="assets/marks/oil-star.webp" alt="" loading="lazy"></span>
+    <span class="photocopy taped" style="--w:12vw;--l:57%;--t:3%;--r:4deg"><img src="assets/marks/photocopy.webp" alt="" loading="lazy"></span>
+    <span class="tangle" style="--w:13vw;--l:38%;--t:1%;--r:3deg"><img src="assets/marks/tangle.svg" alt="" loading="lazy"></span>
+    <span class="splatter keep" style="--w:34vw;--l:68%;--t:2%;--r:0deg"><img src="assets/marks/splatter.webp" alt="" loading="lazy"></span>
+  </div>
+  <form id="postcard">
+    <h2 data-he="היי יובל,">Hi Yuval,</h2>
+    <div class="line"><label for="who" data-he="אני פונה אלייך לגבי">I’m writing about</label>
+      <select id="who" name="who"><option data-he="הילד או הילדה שלי">my child</option><option data-he="המתבגר או המתבגרת שלי">my teenager</option><option data-he="עצמי">myself</option></select></div>
+    <div class="line"><label for="tongue" data-he="נוח לי לדבר ב">I’d like to talk in</label>
+      <select id="tongue" name="tongue"><option data-he="עברית">English</option><option data-he="אנגלית">Hebrew</option><option data-he="שתי השפות">either language</option></select></div>
+    <div class="line"><label for="from" data-he="השם שלי הוא">My name is</label><input id="from" name="from" required autocomplete="name"></div>
+    <div class="line"><label for="note" data-he="ועוד משהו:">And also:</label><textarea id="note" name="note" rows="1" placeholder="a few words, if you like" data-he-ph="כמה מילים, אם בא לכם"></textarea></div>
+    <div class="send">
+      <button class="btn" type="submit" data-he="פתיחה במייל שלי">Open in my email</button>
+      <p data-he="נפתחת טיוטה בתוכנת המייל שלכם. את הפרטים האישיים אפשר לשמור לשיחה.">This opens a draft in your own email app. Private details can wait until we talk.</p>
+    </div>
+    <div id="details"></div>
+  </form>
+  <div class="side"><div class="perch"></div></div>
+  <footer>
+    <p data-he="יובל אלבז">Yuval Elbaz</p>
+    <p data-he="האתר לא מיועד למצבי חירום. אם מישהו נמצא בסכנה עכשיו, התקשרו למוקד החירום המקומי.">This site isn’t for emergencies. If someone is in danger right now, please call your local emergency number.</p>
+  </footer>
+</section>
+</main>
+
+<script src="js/eye-textures.js"></script>
+<script src="js/eye.js"></script>
+<script src="js/main.js"></script>
+<script src="js/stroke.js"></script>
+</body>
+</html>
