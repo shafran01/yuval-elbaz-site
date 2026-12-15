@@ -198,7 +198,7 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: s
   .mess span { display: none; }
   .mess .keep { display: block; width: calc(var(--w) * 1.9); }
   .hero .spray-loops { left: 56%; top: 47%; width: 46vw; }
-  .how .spray-ring { left: 48%; top: 0; width: 66vw; }
+  .how .spray-ring { left: 70%; top: .5%; width: 34vw; }
   .hero { justify-content: flex-start; padding-bottom: 60px; }
   .hero .perch { margin-top: 150px; margin-bottom: 0; order: 1; } #name { order: 2; } .intro { order: 3; } .feel { order: 4; }
   #name { font-size: 31vw; line-height: .84; margin-top: 6px; }
